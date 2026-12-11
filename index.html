@@ -1,342 +1,725 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOZAIC | أصالة الشام بروح عصرية</title>
-<style>
-:root{
- --wine:#451421;--wine2:#682536;--gold:#c6a15b;
- --cream:#f8f3e9;--white:#fff;--ink:#30221e;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);
- font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-button,a{font:inherit}
-button{cursor:pointer}
-header{background:var(--wine);color:white;padding:15px 6%;
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
-.logo{font-family:Georgia,serif;font-size:30px;color:var(--gold);
- letter-spacing:3px;font-weight:bold}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.cart-button,.main-button{background:var(--gold);color:var(--wine);
- border:0;border-radius:25px;padding:10px 20px;font-weight:bold}
-.hero{min-height:430px;background:linear-gradient(90deg,
- rgba(48,12,24,.88),rgba(48,12,24,.48)),
- url("images/sama%20box.jpeg") center/cover;
- display:flex;align-items:center;padding:65px 9%;color:white}
-.hero-content{max-width:620px}
-.hero h1{font-size:clamp(35px,6vw,60px);color:var(--gold);margin:0}
-.hero p{font-size:20px}
-.section{padding:55px 6%;max-width:1450px;margin:auto}
-.section-title{text-align:center;color:var(--wine);font-size:30px;margin:0 0 10px}
-.section-sub{text-align:center;color:#786b60;margin:0 0 30px}
-.about{background:#efe4d2;text-align:center;padding:38px 12%;
- border-top:1px solid #d8c49c;border-bottom:1px solid #d8c49c}
-.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
-.filter{border:1px solid var(--wine);background:transparent;color:var(--wine);
- border-radius:22px;padding:8px 17px}
-.filter.active,.filter:hover{background:var(--wine);color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.product{background:white;border-radius:13px;overflow:hidden;
- box-shadow:0 5px 18px #38162214;display:flex;flex-direction:column}
-.product img{width:100%;height:220px;object-fit:cover;background:#e8dfd2}
-.product-info{padding:15px;display:flex;flex-direction:column;flex:1}
-.product h3{color:var(--wine);margin:0 0 5px;font-size:18px}
-.product p{margin:0 0 10px;color:#786b60;font-size:13px}
-.price{font-size:20px;font-weight:bold;color:#98702e;margin:auto 0 12px}
-.add{background:var(--wine);color:white;border:0;border-radius:7px;
- padding:10px;margin-top:5px}
-.add:hover{background:var(--wine2)}
-.promo{background:var(--wine);color:white;text-align:center;padding:42px 8%}
-.promo h2{color:var(--gold)}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.video-grid video{width:100%;border-radius:12px;background:#21151a}
-.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.story{background:white;padding:22px;border-radius:10px;border-bottom:3px solid var(--gold)}
-.story h3{color:var(--wine);margin-top:0}
-.signup{background:#efe4d2;text-align:center;padding:35px 8%}
-.signup input{padding:12px;border:1px solid #cbbd9f;border-radius:7px;
- max-width:320px;width:100%;margin:6px}
-.signup button{padding:12px 20px;background:var(--wine);color:white;
- border:0;border-radius:7px}
-footer{background:var(--wine);color:white;text-align:center;padding:30px 15px}
-footer strong{color:var(--gold)}
-.cart-panel{position:fixed;inset:0 0 0 auto;width:min(420px,100%);
- background:white;z-index:20;box-shadow:-5px 0 25px #0003;
- transform:translateX(110%);transition:.25s;display:flex;flex-direction:column}
-.cart-panel.open{transform:translateX(0)}
-.cart-head{background:var(--wine);color:white;padding:18px;
- display:flex;justify-content:space-between;align-items:center}
-.cart-head button{background:none;border:0;color:white;font-size:25px}
-.cart-items{padding:15px;overflow:auto;flex:1}
-.cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
-.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:7px}
-.cart-item-info{flex:1}
-.cart-item-info strong{display:block;color:var(--wine)}
-.qty{display:flex;align-items:center;gap:8px;margin-top:5px}
-.qty button{border:1px solid #ddd;background:#f8f3e9;border-radius:5px;padding:1px 9px}
-.remove{border:0;background:none;color:#a33}
-.cart-bottom{padding:18px;border-top:1px solid #ddd}
-.total{font-size:21px;font-weight:bold;color:var(--wine);display:flex;justify-content:space-between}
-.checkout{width:100%;background:#21865a;color:white;border:0;padding:13px;
- border-radius:8px;margin-top:12px;font-weight:bold}
-.close-overlay{display:none;position:fixed;inset:0;background:#0006;z-index:19}
-.close-overlay.show{display:block}
-.empty{text-align:center;color:#887b70;padding:40px 10px}
-@media(max-width:650px){
- header{justify-content:center;text-align:center}
- nav{justify-content:center}
- .hero{min-height:350px;padding:40px 7%}
- .section{padding:40px 5%}
- .about{padding:30px 7%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MOZAIC موزايك، متجر للمنتجات والتراث السوري الأصيل.">
+  <title>MOZAIC | موزايك – أصالة الشام بروح عصرية</title>
+
+  <style>
+    :root {
+      --wine: #481d30;
+      --wine-dark: #2c111e;
+      --gold: #c5a064;
+      --cream: #f7f0e6;
+      --ivory: #fffaf2;
+      --text: #34252a;
+      --muted: #796b6b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    .top-note {
+      background: var(--wine-dark);
+      color: #f5e7cf;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    header {
+      background: var(--wine);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 18px #210d1833;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .brand small {
+      display: block;
+      color: #fff4e6;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 20px;
+      color: white;
+      background:
+        linear-gradient(#26101dcc, #26101dcc),
+        url("images/sama%20box.jpeg") center/cover no-repeat;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .hero h1 {
+      color: #e1bd7c;
+      font-size: clamp(42px, 7vw, 76px);
+      margin: 0;
+      letter-spacing: 5px;
+    }
+
+    .hero h2 {
+      font-size: clamp(21px, 3vw, 32px);
+      margin: 8px 0 18px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #f7ead8;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--wine-dark);
+      padding: 11px 25px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 70px 22px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      color: var(--wine);
+      font-size: 32px;
+      margin: 0 0 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .ornament {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border: 7px solid white;
+      box-shadow: 0 10px 30px #3c1b2220;
+    }
+
+    .about-text h3 { color: var(--wine); font-size: 25px; }
+    .about-text p { color: #625457; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .category {
+      background: var(--wine);
+      color: #f9edda;
+      padding: 20px 12px;
+      text-align: center;
+      border: 1px solid var(--gold);
+      transition: .2s;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+      background: var(--wine-dark);
+    }
+
+    .category span {
+      display: block;
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      background: var(--ivory);
+      border: 1px solid #e4d5c1;
+      box-shadow: 0 5px 18px #32121b0c;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .product:hover { transform: translateY(-4px); }
+
+    .product img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #e7dccd;
+    }
+
+    .product-info { padding: 16px; }
+    .product h3 { color: var(--wine); margin: 0 0 5px; }
+    .product p { color: var(--muted); font-size: 13px; min-height: 44px; }
+    .product .btn { width: 100%; text-align: center; }
+
+    .video-feature {
+      background: var(--wine);
+      color: white;
+      max-width: none;
+      padding: 65px 22px;
+    }
+
+    .video-feature .inner {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .video-feature h2 { color: var(--gold); }
+    .video-feature p { color: #f5e8d7; }
+
+    video {
+      width: 100%;
+      max-height: 520px;
+      background: #160b10;
+      border: 3px solid var(--gold);
+      border-radius: 5px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--ivory);
+      padding: 12px;
+      border: 1px solid #e4d5c1;
+    }
+
+    .video-card h3 {
+      color: var(--wine);
+      margin: 8px 4px 2px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .story {
+      background: white;
+      padding: 24px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .story h3 { color: var(--wine); }
+    .story p { color: var(--muted); font-size: 14px; }
+
+    .subscribe {
+      background: #eadcc9;
+      max-width: none;
+    }
+
+    .subscribe-inner {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .subscribe h2 { color: var(--wine); }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin: 15px auto;
+      max-width: 600px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px;
+      border: 1px solid #cbb99f;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .form-message {
+      color: var(--wine);
+      font-size: 13px;
+      min-height: 25px;
+    }
+
+    .contact {
+      text-align: center;
+      background: var(--ivory);
+      padding: 35px 20px;
+      border: 1px solid #e4d5c1;
+    }
+
+    footer {
+      background: var(--wine-dark);
+      color: #f5e8d7;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; }
+      nav { justify-content: center; gap: 12px; }
+      .about { grid-template-columns: 1fr; }
+      .hero { min-height: 480px; }
+      .form-row { flex-direction: column; }
+      .form-row .btn { width: 100%; }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
- <div class="logo">MOZAIC</div>
- <nav>
-  <a href="#home">الرئيسية</a>
-  <a href="#about">عن موزايك</a>
-  <a href="#products">منتجاتنا</a>
-  <a href="#videos">فيديوهاتنا</a>
-  <a href="#contact">تواصل معنا</a>
- </nav>
- <button class="cart-button" onclick="toggleCart(true)">
-  🛒 السلة (<span id="cart-count">0</span>)
- </button>
-</header>
-
-<section class="hero" id="home">
- <div class="hero-content">
-  <h1>MOZAIC</h1>
-  <h2>أصالة الشام… بروح عصرية</h2>
-  <p>من ريحة الشام لذوق الجزائر 🇸🇾🇩🇿</p>
-  <a href="#products"><button class="main-button">اكتشفوا مجموعتنا</button></a>
- </div>
-</section>
-
-<section class="about" id="about">
- <h2 class="section-title">حكاية موزايك</h2>
- <p>من قلب التراث السوري، اخترنا لكم قطعاً تحمل حكايات الشام
- ودفء تفاصيلها. من الموزاييك والبروكار إلى النحاسيات والهدايا
- والمنتجات التراثية، نقرّب جمال التراث السوري إلى الجزائر.</p>
- <strong>تراث أصيل… وتفاصيل تحكي حكاية.</strong>
-</section>
-
-<section class="section" id="products">
- <h2 class="section-title">اكتشفوا منتجاتنا</h2>
- <p class="section-sub">كل قطعة حكاية من تراث الشام</p>
- <div class="filters" id="filters">
-  <button class="filter active" data-cat="الكل">الكل</button>
-  <button class="filter" data-cat="الموزاييك">الموزاييك</button>
-  <button class="filter" data-cat="القهوة والنحاس">القهوة والنحاس</button>
-  <button class="filter" data-cat="الملابس التراثية">الملابس التراثية</button>
-  <button class="filter" data-cat="الحلويات">الحلويات</button>
-  <button class="filter" data-cat="الهدايا والإكسسوارات">الهدايا والإكسسوارات</button>
-  <button class="filter" data-cat="المنسوجات">المنسوجات</button>
- </div>
- <div class="products" id="products-grid"></div>
-</section>
-
-<section class="promo">
- <h2>من عراقة الشام إلى كرم الجزائر</h2>
- <p>اكتشفوا قطعاً تراثية مختارة بعناية، تجمع الأصالة والجمال.</p>
-</section>
-
-<section class="section" id="videos">
- <h2 class="section-title">موزايك بالفيديو</h2>
- <p class="section-sub">شاهدوا تفاصيل منتجاتنا وحكاياتها</p>
- <div class="video-grid">
-  <video controls playsinline preload="metadata">
-   <source src="movie/influncer.mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata">
-   <source src="movie/movie2%20(2).mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata">
-   <source src="movie/movie3.mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata">
-   <source src="movie/movie5%20(2).mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata">
-   <source src="movie/movie2%20(1).mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata">
-   <source src="movie/movie5%20(1).mp4" type="video/mp4">
-  </video>
- </div>
-</section>
-
-<section class="section">
- <h2 class="section-title">حكايات من التراث</h2>
- <p class="section-sub">وراء كل قطعة ذاكرة وهوية</p>
- <div class="story-grid">
-  <article class="story"><h3>فن الموزاييك</h3>
-   <p>قطع فنية تجمع الألوان والتفاصيل في تصميم يحمل روح الحرف التقليدية.</p></article>
-  <article class="story"><h3>البروكار الدمشقي</h3>
-   <p>نسيج تراثي عريق يشتهر بزخارفه وأناقة تفاصيله.</p></article>
-  <article class="story"><h3>النحاسيات الشامية</h3>
-   <p>حرفة أصيلة تضيف لمسة من الدفء والفخامة إلى البيوت.</p></article>
- </div>
-</section>
-
-<section class="signup" id="contact">
- <h2 class="section-title">ابقوا على تواصل مع موزايك</h2>
- <p>تابعوا جديد المنتجات والعروض والحكايات التراثية.</p>
- <form onsubmit="signupNotice(event)">
-  <input type="email" placeholder="البريد الإلكتروني" required>
-  <button type="submit">اشتركوا معنا</button>
- </form>
- <p>للطلب والاستفسار: عبر واتساب من خلال تأكيد السلة.</p>
-</section>
-
-<footer>
- <div class="logo">MOZAIC</div>
- <p>أصالة الشام… بروح عصرية</p>
- <strong>من ريحة الشام لذوق الجزائر 🇸🇾🇩🇿</strong>
- <p>© MOZAIC - جميع الحقوق محفوظة</p>
-</footer>
-
-<div class="close-overlay" id="overlay" onclick="toggleCart(false)"></div>
-<aside class="cart-panel" id="cart-panel">
- <div class="cart-head">
-  <strong>🛒 سلة مشترياتك</strong>
-  <button onclick="toggleCart(false)">×</button>
- </div>
- <div class="cart-items" id="cart-items"></div>
- <div class="cart-bottom">
-  <div class="total"><span>المجموع</span><span id="cart-total">0 دج</span></div>
-  <button class="checkout" onclick="checkout()">تأكيد الطلب عبر واتساب</button>
- </div>
-</aside>
-
-<script>
-// عدّلي أسماء الصور هنا عندما تتأكدين من أسمائها في مجلد images
-// غيّري اسم الملف فقط، واتركي المسار images/ كما هو.
-
-const products = [
- {id:1,name:"صندوق موزاييك يدوي",cat:"الموزاييك",price:18000,img:"sama box.jpeg",desc:"قطعة فنية بلمسات تراثية"},
- {id:2,name:"علبة موسيقى سَمَع",cat:"الهدايا والإكسسوارات",price:15000,img:"music-box.jpeg",desc:"علبة موسيقية بطابع شرقي"},
- {id:3,name:"طقم قهوة تراثي",cat:"القهوة والنحاس",price:22000,img:"coffe.jpeg",desc:"أناقة الضيافة الشامية"},
- {id:4,name:"صينية نحاس مزخرفة",cat:"القهوة والنحاس",price:17000,img:"sinia.webp",desc:"تفاصيل وزخارف أصيلة"},
- {id:5,name:"طقم نحاسيات فاخر",cat:"القهوة والنحاس",price:28000,img:"nhas.jfif",desc:"لمسة تراثية للمنزل"},
- {id:6,name:"مفرش بروكار",cat:"المنسوجات",price:16000,img:"brokar.jpeg",desc:"نسيج دمشقي بطابع فاخر"},
- {id:7,name:"سجادة صلاة تراثية",cat:"المنسوجات",price:12000,img:"sjad.jfif",desc:"قطعة تجمع الراحة والأناقة"},
- {id:8,name:"مسبحة فاخرة",cat:"الهدايا والإكسسوارات",price:11000,img:"msbha.jpeg",desc:"هدية ذات طابع أصيل"},
- {id:9,name:"علبة حلويات شامية",cat:"الحلويات",price:13000,img:"sweets 3.jpeg",desc:"تغليف تراثي أنيق"},
- {id:10,name:"حلويات شامية",cat:"الحلويات",price:12000,img:"sohon.jfif",desc:"نكهات من ذاكرة الشام"},
- {id:11,name:"قفطان سوري",cat:"الملابس التراثية",price:30000,img:"banat (1).jfif",desc:"أناقة مستوحاة من التراث"},
- {id:12,name:"ملابس تراثية سورية",cat:"الملابس التراثية",price:25000,img:"daf (1).jfif",desc:"تفاصيل من الزي الشامي"}
-];
-
-let cart = JSON.parse(localStorage.getItem("mozaic-cart") || "[]");
-let activeCategory = "الكل";
-
-const money = n => n.toLocaleString("fr-FR") + " دج";
-
-function renderProducts(){
- const grid=document.getElementById("products-grid");
- const shown=activeCategory==="الكل"?products:products.filter(p=>p.cat===activeCategory);
- grid.innerHTML=shown.map(p=>`
- <article class="product">
-  <img src="images/${encodeURIComponent(p.img)}" alt="${p.name}"
-   onerror="this.onerror=null;this.src='images/placeholder.jpg'">
-  <div class="product-info">
-   <h3>${p.name}</h3><p>${p.desc}</p>
-   <div class="price">${money(p.price)}</div>
-   <button class="add" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>
+  <div class="top-note">
+    أهلاً بكم في موزايك – أصالة الشام بروح عصرية
   </div>
- </article>`).join("");
-}
 
-document.getElementById("filters").addEventListener("click",e=>{
- const btn=e.target.closest("button[data-cat]");
- if(!btn)return;
- activeCategory=btn.dataset.cat;
- document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
- renderProducts();
-});
-
-function saveCart(){
- localStorage.setItem("mozaic-cart",JSON.stringify(cart));
- renderCart();
-}
-function addToCart(id){
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({id,qty:1});
- saveCart();
- toggleCart(true);
-}
-function changeQty(id,delta){
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.qty+=delta;
- if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- saveCart();
-}
-function removeItem(id){
- cart=cart.filter(x=>x.id!==id);
- saveCart();
-}
-function renderCart(){
- const container=document.getElementById("cart-items");
- const count=cart.reduce((s,x)=>s+x.qty,0);
- const total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);
- document.getElementById("cart-count").textContent=count;
- document.getElementById("cart-total").textContent=money(total);
- if(!cart.length){
-  container.innerHTML='<div class="empty">سلتك فارغة حالياً 🌿<br>اختاري منتجاتك من متجر موزايك.</div>';
-  return;
- }
- container.innerHTML=cart.map(x=>{
-  const p=products.find(y=>y.id===x.id);
-  return `<div class="cart-item">
-   <img src="images/${encodeURIComponent(p.img)}" alt="">
-   <div class="cart-item-info"><strong>${p.name}</strong>
-    <span>${money(p.price)}</span>
-    <div class="qty">
-     <button onclick="changeQty(${p.id},-1)">−</button>
-     <span>${x.qty}</span>
-     <button onclick="changeQty(${p.id},1)">+</button>
-     <button class="remove" onclick="removeItem(${p.id})">حذف</button>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">MOZAIC<small>موزايك</small></a>
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من نحن</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#products">المنتجات</a>
+        <a href="#influencer">المؤثرون</a>
+        <a href="#videos">فيديوهاتنا</a>
+        <a href="#stories">حكايات الشام</a>
+        <a href="#subscribe">اشترك معنا</a>
+      </nav>
     </div>
-   </div>
-  </div>`;
- }).join("");
-}
-function toggleCart(open){
- document.getElementById("cart-panel").classList.toggle("open",open);
- document.getElementById("overlay").classList.toggle("show",open);
-}
-function checkout(){
- if(!cart.length){alert("السلة فارغة! أضيفي منتجاً أولاً.");return;}
- const total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);
- let message="مرحباً MOZAIC، أود تأكيد طلبي:%0A";
- cart.forEach(x=>{
-  const p=products.find(y=>y.id===x.id);
-  message+=`%0A- ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`;
- });
- message+=`%0A%0Aالمجموع: ${money(total)}%0A`;
- message+="الرجاء التواصل معي لتأكيد الطلب والتوصيل.";
- // رقم مؤقت - استبدليه برقم واتساب المتجر مع رمز الجزائر دون +
- const whatsappNumber="213000000000";
- window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
-}
-function signupNotice(event){
- event.preventDefault();
- alert("شكراً لاهتمامك بموزايك! ربط الاشتراكات بالبريد الإلكتروني سيتم في المرحلة القادمة.");
-}
-renderProducts();
-renderCart();
-</script>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <h1>MOZAIC</h1>
+        <h2>من قلب الشام… تبدأ الحكاية</h2>
+        <p>
+          نأخذكم في رحلة بين تفاصيل التراث السوري،
+          حيث تحمل كل قطعة حكاية من الأصالة والجمال.
+        </p>
+        <a class="btn" href="#products">اكتشفوا منتجاتنا</a>
+        <a class="btn btn-outline" href="#about">حكاية موزايك</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-heading">
+        <h2>حكاية موزايك</h2>
+        <div class="ornament"></div>
+        <p>أصالة الشام… بروح عصرية</p>
+      </div>
+
+      <div class="about">
+        <div class="about-text">
+          <h3>تراث يحمل حكاية… وجمال يستحق أن يبقى</h3>
+          <p>
+            موزايك مساحة تحتفي بجمال التراث السوري،
+            وتجمع قطعاً مستوحاة من روح دمشق وتفاصيلها
+            الأصيلة، من الحرف اليدوية إلى الأقمشة
+            والمشغولات والمنتجات التراثية.
+          </p>
+          <p>
+            نؤمن أن التراث ليس مجرد ذكرى من الماضي،
+            بل حكاية تستمر وتنتقل إلى بيوتنا وحياتنا
+            اليومية بأسلوب يجمع الأصالة والذوق المعاصر.
+          </p>
+          <a class="btn" href="#categories">تعرّفوا على أقسامنا</a>
+        </div>
+
+        <div class="about-image">
+          <img src="images/sama%20box.jpeg" alt="منتج تراثي من موزايك">
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-heading">
+        <h2>أقسام موزايك</h2>
+        <div class="ornament"></div>
+        <p>اكتشفوا عوالم من التراث السوري</p>
+      </div>
+
+      <div class="categories">
+        <a class="category" href="#products"><span>✧</span>الموزاييك والعلب</a>
+        <a class="category" href="#products"><span>❖</span>البروكار والمنسوجات</a>
+        <a class="category" href="#products"><span>☕</span>القهوة والضيافة</a>
+        <a class="category" href="#products"><span>✿</span>الحلويات الشامية</a>
+        <a class="category" href="#products"><span>♧</span>النحاسيات والتحف</a>
+        <a class="category" href="#products"><span>✧</span>السجاد والمطرزات</a>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-heading">
+        <h2>منتجاتنا التراثية</h2>
+        <div class="ornament"></div>
+        <p>قطع اخترناها لتبقى حكاية الشام حاضرة في تفاصيلكم</p>
+      </div>
+
+      <div class="products">
+
+        <article class="product">
+          <img src="images/sama%20box.jpeg" alt="علبة سما">
+          <div class="product-info">
+            <h3>علبة سما التراثية</h3>
+            <p>قطعة مستوحاة من جمال الحرف الدمشقية.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/brokar.jpeg" alt="بروكار دمشقي">
+          <div class="product-info">
+            <h3>البروكار الدمشقي</h3>
+            <p>أناقة النسيج السوري وتفاصيله الأصيلة.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/coffe.jpeg" alt="منتج القهوة">
+          <div class="product-info">
+            <h3>القهوة والضيافة</h3>
+            <p>تفاصيل تضيف دفء الضيافة الشامية.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/basket.jpeg" alt="سلة تراثية">
+          <div class="product-info">
+            <h3>السلال التراثية</h3>
+            <p>لمسات جميلة مستوحاة من الحرف التقليدية.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/msbha.jpeg" alt="مسبحة">
+          <div class="product-info">
+            <h3>المسابح</h3>
+            <p>قطع تحمل طابعاً تراثياً مميزاً.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/sinia.webp" alt="صينية">
+          <div class="product-info">
+            <h3>الصواني التراثية</h3>
+            <p>جمال التفاصيل في قطع الضيافة.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/sjad.jfif" alt="سجادة صلاة">
+          <div class="product-info">
+            <h3>سجادات الصلاة</h3>
+            <p>قطع تجمع الراحة والطابع التقليدي.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/sohon.jfif" alt="صحون">
+          <div class="product-info">
+            <h3>الصحون والتحف</h3>
+            <p>تفاصيل تضيف لمسة تراثية إلى المنزل.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/nhas.jfif" alt="منتج نحاسي">
+          <div class="product-info">
+            <h3>المشغولات النحاسية</h3>
+            <p>من جماليات النحاس والحرف التقليدية.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/sweats%203.jpeg" alt="حلويات شامية">
+          <div class="product-info">
+            <h3>الحلويات الشامية</h3>
+            <p>نكهات من ذاكرة الشام وتقاليدها.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/banat%20(1).jfif" alt="منتج من مجموعة بنات">
+          <div class="product-info">
+            <h3>من مجموعة بنات</h3>
+            <p>اكتشفوا تفاصيل هذه المجموعة التراثية.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/daf%20(1).jfif" alt="منتج من مجموعة الدف">
+          <div class="product-info">
+            <h3>من مجموعة الدف</h3>
+            <p>اكتشفوا هذه القطعة من مجموعتنا.</p>
+            <a class="btn" href="#contact">استفسر عن المنتج</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="video-feature" id="influencer">
+      <div class="inner">
+        <h2>موزايك بعدسة المؤثرين</h2>
+        <div class="ornament"></div>
+        <p>
+          نشارككم تجربة التعريف بموزايك ومنتجاتها
+          من خلال ضيوفنا وصنّاع المحتوى.
+        </p>
+        <video controls preload="metadata" playsinline>
+          <source src="influncer.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        <h3>حكاية موزايك… كما يراها ضيوفنا</h3>
+      </div>
+    </div>
+
+    <section id="videos">
+      <div class="section-heading">
+        <h2>شاهدوا حكايات موزايك</h2>
+        <div class="ornament"></div>
+        <p>فيديوهاتنا تأخذكم أقرب إلى تفاصيل المنتجات وجمالها</p>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="movie/movie2%20(2).mp4" type="video/mp4">
+          </video>
+          <h3>من عالم موزايك</h3>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="movie/movie3.mp4" type="video/mp4">
+          </video>
+          <h3>تفاصيل من تراثنا</h3>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="movie/movie5%20(2).mp4" type="video/mp4">
+          </video>
+          <h3>منتجات وحكايات</h3>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="movie2%20(1).mp4" type="video/mp4">
+          </video>
+          <h3>لقطات من موزايك</h3>
+        </div>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="movie5%20(1).mp4" type="video/mp4">
+          </video>
+          <h3>من تفاصيل مجموعتنا</h3>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="section-heading">
+        <h2>حكايات من التراث</h2>
+        <div class="ornament"></div>
+        <p>المحتوى الذي يجعل لكل منتج معنى وحكاية</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story">
+          <h3>الموزاييك الدمشقي</h3>
+          <p>
+            تعرفوا على جمال القطع التي تجمع الخشب
+            والتفاصيل الزخرفية في فنون الحرف التقليدية.
+          </p>
+        </article>
+
+        <article class="story">
+          <h3>البروكار… أناقة لا تغيب</h3>
+          <p>
+            نقترب من عالم الأقمشة الدمشقية ونقوشها
+            التي ارتبطت بالأناقة والتراث.
+          </p>
+        </article>
+
+        <article class="story">
+          <h3>طقوس الضيافة الشامية</h3>
+          <p>
+            للقهوة والصواني وتفاصيل الضيافة مكانة
+            خاصة في البيوت والحكايات الشامية.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="subscribe" id="subscribe">
+      <div class="subscribe-inner">
+        <h2>رسائل موزايك… حكايات تصلكم</h2>
+        <p>
+          اشتركوا لتصلكم أخبار المنتجات الجديدة
+          والعروض والمحتوى التراثي.
+        </p>
+
+        <form id="emailForm">
+          <div class="form-row">
+            <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+            <button class="btn" type="submit">اشترك بالبريد</button>
+          </div>
+          <p class="form-message" id="emailMessage"></p>
+        </form>
+
+        <div class="ornament"></div>
+
+        <h3>العروض عبر الرسائل النصية</h3>
+        <p>اتركوا رقم هاتفكم إذا رغبتم باستقبال عروض موزايك عبر SMS.</p>
+
+        <form id="smsForm">
+          <div class="form-row">
+            <input type="tel" placeholder="رقم الهاتف مع رمز الدولة" required>
+            <button class="btn" type="submit">الاشتراك بالرسائل</button>
+          </div>
+          <p class="form-message" id="smsMessage"></p>
+          <small>
+            الاشتراك اختياري، ويمكن إلغاء الرسائل لاحقاً.
+          </small>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>يسعدنا تواصلكم</h2>
+        <p>للاستفسار عن المنتجات والطلبات، تواصلوا معنا.</p>
+        <a class="btn" href="#home">العودة إلى أعلى الصفحة</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">MOZAIC</div>
+    <p>أصالة الشام… بروح عصرية</p>
+    <p>© 2026 <strong>MOZAIC</strong> – جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    // نماذج البريد والرسائل تحتاج ربط خدمة خارجية قبل استقبال الاشتراكات فعلياً.
+    document.getElementById("emailForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("emailMessage").textContent =
+        "واجهة الاشتراك جاهزة. سنفعّل استقبال العناوين بعد ربط خدمة البريد الإلكتروني.";
+    });
+
+    document.getElementById("smsForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("smsMessage").textContent =
+        "واجهة الاشتراك جاهزة. سنفعّل الرسائل النصية بعد ربط خدمة SMS.";
+    });
+  </script>
+
 </body>
 </html>
+
