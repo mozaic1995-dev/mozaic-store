@@ -240,6 +240,93 @@
     .product p { color: var(--muted); font-size: 13px; min-height: 44px; }
     .product .btn { width: 100%; text-align: center; }
 
+    .price {
+      color: var(--wine) !important;
+      font-size: 18px !important;
+      font-weight: bold;
+      min-height: 0 !important;
+      margin: 10px 0 12px;
+    }
+
+    .cart-section {
+      max-width: 1200px;
+      margin: 0 auto 45px;
+      padding: 28px 22px;
+    }
+
+    .cart-box {
+      background: var(--ivory);
+      border: 1px solid #e4d5c1;
+      border-top: 4px solid var(--gold);
+      padding: 22px;
+      box-shadow: 0 5px 18px #32121b0c;
+    }
+
+    .cart-box h2 {
+      color: var(--wine);
+      margin: 0 0 15px;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eadfce;
+    }
+
+    .cart-item-name { font-weight: bold; color: var(--wine); }
+    .cart-item-details { color: var(--muted); font-size: 13px; }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cart-controls button {
+      border: 1px solid var(--gold);
+      background: #f4eadb;
+      color: var(--wine);
+      padding: 3px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .cart-remove {
+      color: #8b263d !important;
+      background: #f8e8e8 !important;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--wine);
+      padding: 18px 0;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cart-actions .btn { flex: 1; min-width: 180px; }
+    .cart-actions .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
     .video-feature {
       background: var(--wine);
       color: white;
@@ -354,6 +441,8 @@
       .hero { min-height: 480px; }
       .form-row { flex-direction: column; }
       .form-row .btn { width: 100%; }
+      .cart-item { align-items: flex-start; flex-direction: column; }
+      .cart-total { font-size: 18px; }
     }
   </style>
 </head>
@@ -372,6 +461,7 @@
         <a href="#about">من نحن</a>
         <a href="#categories">الأقسام</a>
         <a href="#products">المنتجات</a>
+        <a href="#cart">سلة المشتريات</a>
         <a href="#influencer">المؤثرون</a>
         <a href="#videos">فيديوهاتنا</a>
         <a href="#stories">حكايات الشام</a>
@@ -455,7 +545,8 @@
           <div class="product-info">
             <h3>علبة سما التراثية</h3>
             <p>قطعة مستوحاة من جمال الحرف الدمشقية.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">18,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('علبة سما التراثية',18000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -464,7 +555,8 @@
           <div class="product-info">
             <h3>البروكار الدمشقي</h3>
             <p>أناقة النسيج السوري وتفاصيله الأصيلة.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">16,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('البروكار الدمشقي',16000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -473,7 +565,8 @@
           <div class="product-info">
             <h3>القهوة والضيافة</h3>
             <p>تفاصيل تضيف دفء الضيافة الشامية.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">22,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('القهوة والضيافة',22000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -482,7 +575,8 @@
           <div class="product-info">
             <h3>السلال التراثية</h3>
             <p>لمسات جميلة مستوحاة من الحرف التقليدية.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">17,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('السلال التراثية',17000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -491,7 +585,8 @@
           <div class="product-info">
             <h3>المسابح</h3>
             <p>قطع تحمل طابعاً تراثياً مميزاً.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">11,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('المسابح',11000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -500,7 +595,8 @@
           <div class="product-info">
             <h3>الصواني التراثية</h3>
             <p>جمال التفاصيل في قطع الضيافة.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">17,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('الصواني التراثية',17000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -509,7 +605,8 @@
           <div class="product-info">
             <h3>سجادات الصلاة</h3>
             <p>قطع تجمع الراحة والطابع التقليدي.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">12,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('سجادات الصلاة',12000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -518,7 +615,8 @@
           <div class="product-info">
             <h3>الصحون والتحف</h3>
             <p>تفاصيل تضيف لمسة تراثية إلى المنزل.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">18,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('الصحون والتحف',18000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -527,7 +625,8 @@
           <div class="product-info">
             <h3>المشغولات النحاسية</h3>
             <p>من جماليات النحاس والحرف التقليدية.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">28,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('المشغولات النحاسية',28000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -536,7 +635,8 @@
           <div class="product-info">
             <h3>الحلويات الشامية</h3>
             <p>نكهات من ذاكرة الشام وتقاليدها.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">12,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('الحلويات الشامية',12000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -545,7 +645,8 @@
           <div class="product-info">
             <h3>من مجموعة بنات</h3>
             <p>اكتشفوا تفاصيل هذه المجموعة التراثية.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">30,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('مجموعة بنات',30000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
@@ -554,10 +655,28 @@
           <div class="product-info">
             <h3>من مجموعة الدف</h3>
             <p>اكتشفوا هذه القطعة من مجموعتنا.</p>
-            <a class="btn" href="#contact">استفسر عن المنتج</a>
+            <p class="price">25,000 دج</p>
+            <button class="btn" type="button" onclick="addToCart('مجموعة الدف',25000)">أضف إلى السلة 🛒</button>
           </div>
         </article>
 
+      </div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-box">
+        <h2>سلة مشترياتكم 🛒</h2>
+        <div id="cartItems">
+          <p class="cart-empty">السلة فارغة حالياً. أضيفوا المنتجات التي أعجبتكم.</p>
+        </div>
+        <div class="cart-total">
+          <span>المجموع:</span>
+          <span id="cartTotal">0 دج</span>
+        </div>
+        <div class="cart-actions">
+          <button class="btn" id="checkoutButton" type="button" onclick="checkout()" disabled>إتمام الطلب عبر واتساب</button>
+          <button class="btn btn-outline" type="button" onclick="clearCart()">إفراغ السلة</button>
+        </div>
       </div>
     </section>
 
@@ -706,6 +825,138 @@
   </footer>
 
   <script>
+    // سلة مشتريات بسيطة تحفظ محتوياتها في متصفح الزائر.
+    const WHATSAPP_NUMBER = "213000000000"; // استبدل الرقم لاحقاً برقم واتساب المتجر دون +.
+    let cart = JSON.parse(localStorage.getItem("mozaicCart") || "[]");
+
+    function formatPrice(amount) {
+      return amount.toLocaleString("fr-FR") + " دج";
+    }
+
+    function saveCart() {
+      localStorage.setItem("mozaicCart", JSON.stringify(cart));
+    }
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      saveCart();
+      renderCart();
+      alert("تمت إضافة " + name + " إلى سلة المشتريات.");
+    }
+
+    function changeQuantity(name, change) {
+      const item = cart.find(product => product.name === name);
+      if (!item) return;
+      item.quantity += change;
+      if (item.quantity <= 0) {
+        cart = cart.filter(product => product.name !== name);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(name) {
+      cart = cart.filter(item => item.name !== name);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      if (confirm("هل تريد إفراغ سلة المشتريات؟")) {
+        cart = [];
+        saveCart();
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      const checkoutButton = document.getElementById("checkoutButton");
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="cart-empty">السلة فارغة حالياً. أضيفوا المنتجات التي أعجبتكم.</p>';
+        cartTotal.textContent = "0 دج";
+        checkoutButton.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = "";
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const info = document.createElement("div");
+        info.innerHTML =
+          '<div class="cart-item-name"></div>' +
+          '<div class="cart-item-details"></div>';
+        info.querySelector(".cart-item-name").textContent = item.name;
+        info.querySelector(".cart-item-details").textContent =
+          formatPrice(item.price) + " × " + item.quantity + " = " + formatPrice(itemTotal);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "تقليل الكمية");
+        minus.addEventListener("click", () => changeQuantity(item.name, -1));
+
+        const quantity = document.createElement("strong");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "زيادة الكمية");
+        plus.addEventListener("click", () => changeQuantity(item.name, 1));
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "cart-remove";
+        remove.textContent = "حذف";
+        remove.addEventListener("click", () => removeFromCart(item.name));
+
+        controls.append(minus, quantity, plus, remove);
+        row.append(info, controls);
+        cartItems.appendChild(row);
+      });
+
+      cartTotal.textContent = formatPrice(total);
+      checkoutButton.disabled = false;
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+
+      let total = 0;
+      let message = "مرحباً MOZAIC، أود تأكيد طلبي:\n\n";
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        message += "• " + item.name + " — الكمية: " + item.quantity +
+          " — " + formatPrice(itemTotal) + "\n";
+      });
+
+      message += "\nالمجموع: " + formatPrice(total);
+      const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+      window.open(whatsappURL, "_blank");
+    }
+
     // نماذج البريد والرسائل تحتاج ربط خدمة خارجية قبل استقبال الاشتراكات فعلياً.
     document.getElementById("emailForm").addEventListener("submit", function(e) {
       e.preventDefault();
@@ -718,8 +969,9 @@
       document.getElementById("smsMessage").textContent =
         "واجهة الاشتراك جاهزة. سنفعّل الرسائل النصية بعد ربط خدمة SMS.";
     });
+
+    renderCart();
   </script>
 
 </body>
 </html>
-
