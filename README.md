@@ -1,1 +1,2 @@
 # mozaic-store
+images/.gitkeep
