@@ -694,10 +694,19 @@
       <input type="hidden" name="_subject" value="طلب شراء جديد - MOZAIC">
       <input type="hidden" name="تفاصيل المنتجات" id="orderDetails">
       <input type="hidden" name="المجموع" id="orderTotal">
+      <input type="hidden" name="رسوم التوصيل" id="orderDeliveryFee">
       <input type="hidden" name="طريقة الدفع" value="الدفع عند الاستلام">
 
       <h3>بيانات التوصيل</h3>
 
+<label for="deliveryType">طريقة التوصيل عبر ZR Express</label>
+
+<select name="طريقة التوصيل" id="deliveryType" required onchange="updateDeliveryFee()">
+  <option value="">اختاري طريقة التوصيل</option>
+  <option value="مكتب ZR Express - 500 دج">مكتب ZR Express (500 دج)</option>
+  <option value="التوصيل للمنزل - 800 دج">التوصيل للمنزل (800 دج)</option>
+</select>
+<p id="deliveryFee">رسوم التوصيل: لم يتم الاختيار بعد</p>
       <input type="text" name="الاسم الكامل"
         placeholder="الاسم الكامل" required>
 
@@ -983,6 +992,35 @@
       cartTotal.textContent = formatPrice(total);
       checkoutButton.disabled = false;
     }
+
+function updateDeliveryFee() {
+  const deliveryType = document.getElementById("deliveryType").value;
+  const deliveryFee = document.getElementById("deliveryFee");
+  const orderDeliveryFee = document.getElementById("orderDeliveryFee");
+  const orderTotal = document.getElementById("orderTotal");
+
+  let fee = 0;
+
+  if (deliveryType.includes("500")) {
+    fee = 500;
+  } else if (deliveryType.includes("800")) {
+    fee = 800;
+  }
+
+  let subtotal = 0;
+
+  cart.forEach(item => {
+    subtotal += item.price * item.quantity;
+  });
+
+  deliveryFee.textContent = deliveryType
+    ? "رسوم التوصيل: " + formatPrice(fee) +
+      " | المجموع النهائي: " + formatPrice(subtotal + fee)
+    : "رسوم التوصيل: لم يتم الاختيار بعد";
+
+  orderDeliveryFee.value = formatPrice(fee);
+  orderTotal.value = formatPrice(subtotal + fee);
+}
 
 
 function checkout() {
