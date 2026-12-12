@@ -663,22 +663,63 @@
       </div>
     </section>
 
-    <section class="cart-section" id="cart">
-      <div class="cart-box">
-        <h2>سلة مشترياتكم 🛒</h2>
-        <div id="cartItems">
-          <p class="cart-empty">السلة فارغة حالياً. أضيفوا المنتجات التي أعجبتكم.</p>
-        </div>
-        <div class="cart-total">
-          <span>المجموع:</span>
-          <span id="cartTotal">0 دج</span>
-        </div>
-        <div class="cart-actions">
-          <button class="btn" id="checkoutButton" type="button" onclick="checkout()" disabled>إتمام الطلب عبر واتساب</button>
-          <button class="btn btn-outline" type="button" onclick="clearCart()">إفراغ السلة</button>
-        </div>
-      </div>
-    </section>
+   
+<section class="cart-section" id="cart">
+  <div class="cart-box">
+    <h2>سلة مشترياتكم 🛒</h2>
+
+    <div id="cartItems">
+      <p class="cart-empty">السلة فارغة حالياً. أضيفوا المنتجات التي أعجبتكم.</p>
+    </div>
+
+    <div class="cart-total">
+      <span>المجموع:</span>
+      <span id="cartTotal">0 دج</span>
+    </div>
+
+    <div class="cart-actions">
+      <button class="btn" id="checkoutButton" type="button" onclick="checkout()" disabled>
+        إتمام الطلب
+      </button>
+      <button class="btn btn-outline" type="button" onclick="clearCart()">
+        إفراغ السلة
+      </button>
+    </div>
+
+    <form id="orderForm"
+      action="https://formsubmit.co/mozaic1995@gmail.com"
+      method="POST"
+      style="display:none;">
+
+      <input type="hidden" name="_subject" value="طلب شراء جديد - MOZAIC">
+      <input type="hidden" name="تفاصيل المنتجات" id="orderDetails">
+      <input type="hidden" name="المجموع" id="orderTotal">
+      <input type="hidden" name="طريقة الدفع" value="الدفع عند الاستلام">
+
+      <h3>بيانات التوصيل</h3>
+
+      <input type="text" name="الاسم الكامل"
+        placeholder="الاسم الكامل" required>
+
+      <input type="tel" name="رقم الهاتف"
+        placeholder="رقم الهاتف" required>
+
+      <input type="text" name="الولاية"
+        placeholder="الولاية" required>
+
+      <input type="text" name="البلدية"
+        placeholder="البلدية" required>
+
+      <textarea name="العنوان بالتفصيل"
+        placeholder="العنوان بالتفصيل" required></textarea>
+
+      <p>طريقة الدفع: الدفع عند الاستلام</p>
+
+      <button class="btn" type="submit">تأكيد وإرسال الطلب</button>
+    </form>
+  </div>
+</section>
+
 
     <div class="video-feature" id="influencer">
       <div class="inner">
@@ -943,24 +984,34 @@
       checkoutButton.disabled = false;
     }
 
-    function checkout() {
-      if (cart.length === 0) return;
 
-      let total = 0;
-      let message = "مرحباً MOZAIC، أود تأكيد طلبي:\n\n";
+function checkout() {
+  if (cart.length === 0) return;
 
-      cart.forEach(item => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-        message += "• " + item.name + " — الكمية: " + item.quantity +
-          " — " + formatPrice(itemTotal) + "\n";
-      });
+  let total = 0;
+  let details = "";
 
-      message += "\nالمجموع: " + formatPrice(total);
-      const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(message);
-      window.open(whatsappURL, "_blank");
-    }
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+
+    details += item.name +
+      " | الكمية: " + item.quantity +
+      " | السعر: " + formatPrice(itemTotal) + "\n";
+  });
+
+  document.getElementById("orderDetails").value = details;
+  document.getElementById("orderTotal").value = formatPrice(total);
+
+  const form = document.getElementById("orderForm");
+  form.style.display = "block";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
 
   
 
