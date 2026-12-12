@@ -973,5 +973,76 @@
     renderCart();
   </script>
 
+<!-- MOZAIC: QR CODE & FACEBOOK -->
+<section id="mozaic-connect" dir="rtl">
+  <style>
+    #mozaic-connect {
+      padding: 35px 15px;
+      margin: 30px auto;
+      text-align: center;
+      color: #f5eadc;
+      background: #501b2b;
+      border-radius: 16px;
+      max-width: 900px;
+      font-family: inherit;
+    }
+    #mozaic-connect h2 {
+      color: #dfbd78;
+      margin-bottom: 12px;
+    }
+    #mozaic-connect .mozaic-qr {
+      background: white;
+      display: inline-block;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 15px;
+    }
+    #mozaic-connect .mozaic-qr img {
+      display: block;
+      width: 160px;
+      height: 160px;
+    }
+    #mozaic-connect .facebook-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1877f2;
+      color: white;
+      padding: 13px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+    #mozaic-connect .facebook-link:hover {
+      opacity: .9;
+    }
+  </style>
+
+  <h2>اكتشفوا عالم MOZAIC</h2>
+  <p>امسحوا الرمز لزيارة متجرنا الإلكتروني</p>
+
+  <div class="mozaic-qr">
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fmozaic1995-dev.github.io%2Fmozaic-store%2F"
+      alt="QR Code متجر MOZAIC">
+  </div>
+
+  <p>يسعدنا تواصلكم معنا ومتابعتنا ❤️</p>
+
+  <a class="facebook-link"
+     href="https://www.facebook.com/profile.php?id=61597507257650"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg width="22" height="22" viewBox="0 0 24 24"
+         fill="white" aria-hidden="true">
+      <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.09 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.71 4.54-4.71 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.28h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.09 24 12.07z"/>
+    </svg>
+    تواصلوا معنا على فيسبوك
+  </a>
+</section>
+<!-- END MOZAIC CONNECT -->
+
 </body>
 </html>
