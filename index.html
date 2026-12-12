@@ -775,39 +775,44 @@
       </div>
     </section>
 
-    <section class="subscribe" id="subscribe">
-      <div class="subscribe-inner">
-        <h2>رسائل موزايك… حكايات تصلكم</h2>
-        <p>
-          اشتركوا لتصلكم أخبار المنتجات الجديدة
-          والعروض والمحتوى التراثي.
-        </p>
+   
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-inner">
+    <h2>رسائل موزايك… حكايات تصلكم</h2>
+    <p>اشتركوا لتصلكم أخبار المنتجات الجديدة والعروض والمحتوى التراثي.</p>
 
-        <form id="emailForm">
-          <div class="form-row">
-            <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
-            <button class="btn" type="submit">اشترك بالبريد</button>
-          </div>
-          <p class="form-message" id="emailMessage"></p>
-        </form>
-
-        <div class="ornament"></div>
-
-        <h3>العروض عبر الرسائل النصية</h3>
-        <p>اتركوا رقم هاتفكم إذا رغبتم باستقبال عروض موزايك عبر SMS.</p>
-
-        <form id="smsForm">
-          <div class="form-row">
-            <input type="tel" placeholder="رقم الهاتف مع رمز الدولة" required>
-            <button class="btn" type="submit">الاشتراك بالرسائل</button>
-          </div>
-          <p class="form-message" id="smsMessage"></p>
-          <small>
-            الاشتراك اختياري، ويمكن إلغاء الرسائل لاحقاً.
-          </small>
-        </form>
+    <form action="https://formsubmit.co/mozaic1995@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="اشتراك جديد بالبريد - MOZAIC">
+      <div class="form-row">
+        <input type="email" name="email" placeholder="أدخل بريدك الإلكتروني" required>
+        <button class="btn" type="submit">اشترك بالبريد</button>
       </div>
-    </section>
+      <label>
+        <input type="checkbox" name="consent" value="موافق" required>
+        أوافق على استقبال أخبار وعروض موزايك عبر البريد.
+      </label>
+    </form>
+
+    <div class="ornament"></div>
+
+    <h3>العروض عبر الرسائل النصية</h3>
+    <p>اتركوا رقم هاتفكم إذا رغبتم باستقبال عروض موزايك عبر SMS.</p>
+
+    <form action="https://formsubmit.co/mozaic1995@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="اشتراك جديد بالرسائل النصية - MOZAIC">
+      <div class="form-row">
+        <input type="tel" name="phone" placeholder="رقم الهاتف مع رمز الدولة" required>
+        <button class="btn" type="submit">الاشتراك بالرسائل</button>
+      </div>
+      <label>
+        <input type="checkbox" name="consent" value="موافق" required>
+        أوافق على استقبال عروض موزايك عبر الرسائل النصية.
+      </label>
+      <small>الاشتراك اختياري، ويمكن طلب إلغاء الرسائل لاحقاً.</small>
+    </form>
+  </div>
+</section>
+
 
     <section id="contact">
       <div class="contact">
@@ -957,18 +962,7 @@
       window.open(whatsappURL, "_blank");
     }
 
-    // نماذج البريد والرسائل تحتاج ربط خدمة خارجية قبل استقبال الاشتراكات فعلياً.
-    document.getElementById("emailForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      document.getElementById("emailMessage").textContent =
-        "واجهة الاشتراك جاهزة. سنفعّل استقبال العناوين بعد ربط خدمة البريد الإلكتروني.";
-    });
-
-    document.getElementById("smsForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      document.getElementById("smsMessage").textContent =
-        "واجهة الاشتراك جاهزة. سنفعّل الرسائل النصية بعد ربط خدمة SMS.";
-    });
+  
 
     renderCart();
   </script>
