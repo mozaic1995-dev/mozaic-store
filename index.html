@@ -706,6 +706,7 @@
       style="display:none;">
 
       <input type="hidden" name="_subject" value="طلب شراء جديد - MOZAIC">
+      <input type="hidden" name="_next" value="https://mozaic1995-dev.github.io/mozaic-store/?success=1">
       <input type="hidden" name="تفاصيل المنتجات" id="orderDetails">
       <input type="hidden" name="المجموع" id="orderTotal">
       <input type="hidden" name="رسوم التوصيل" id="orderDeliveryFee">
@@ -739,6 +740,9 @@
       <p>طريقة الدفع: الدفع عند الاستلام</p>
 
       <button class="btn" type="submit">تأكيد وإرسال الطلب</button>
+      <p id="successMessage" style="display:none; color:green; font-weight:bold; text-align:center; margin-top:15px;">
+  شكراً لثقتكم بموزايك ❤️ تم استلام طلبكم بنجاح، وسنتواصل معكم لتأكيده.
+</p>
     </form>
   </div>
 </section>
@@ -1086,6 +1090,12 @@ function checkout(items = cart) {
   
 
     renderCart();
+    const params = new URLSearchParams(window.location.search);
+
+if (params.get("success") === "1") {
+  document.getElementById("successMessage").style.display = "block";
+  document.getElementById("orderForm").style.display = "block";
+}
   </script>
 
 <!-- MOZAIC: QR CODE & FACEBOOK -->
